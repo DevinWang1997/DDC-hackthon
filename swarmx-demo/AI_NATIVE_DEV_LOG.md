@@ -25,6 +25,8 @@ SwarmX 在 RDK S100 上组织 Vbot、宇树 G1 和 DexRobot 机械手的协作�
 
 ## 复查入口
 
+[实机与测试日志摘录](./AI_NATIVE_EVIDENCE.md) · 包含原始输出的脱敏摘录和每次验证的范围。
+
 - [BPU 猜拳与机械手回读](./tools/swarmx_rps.py)
 - [G1 与 Vbot 的对话编排](./tools/dialogue/swarmx_dialogue.py)
 - [协调逻辑测试](./tests/test_orchestrator.py)
