@@ -4,6 +4,8 @@
 > 机械手抓取、交接给 vbot 运回；DAG 编排器负责并行、依赖、重试与失败安全收尾。
 > 三套异构 SDK 收敛在统一语义层后面，换机器人不改编排逻辑。
 
+[AI Native 开发记录](./AI_NATIVE_DEV_LOG.md) · AI 辅助过程、人工决策与实机验证
+
 ## 评审速览
 
 | | |
@@ -11,17 +13,17 @@
 | **解决什么问题** | 三台异构机器人（DDS / 串口 / 各自 SDK）无法直接协同；本项目用一个运行在 S100 上的协调层把它们组织成一次完整任务 |
 | **方案一句话** | 语义层固定 + adapter 隔离 SDK 差异 + DAG 编排负责调度与容错；S100 的 BPU 与 LLM 分别承担感知与任务拆解 |
 | **凭什么相信** | 全部能力可现场复现：真实 BPU 推理 881ms 检出 5 目标；故障注入两组实测；8 个单测全过 |
-| **当前状态** | 协调层与真实感知**已跑通**；G1 / vbot / 机械手真机接入**待连接**（SDK 已在手） |
+| **当前状态** | DAG 协作已通过模拟验证。Vbot ASR 写入、机械手单轮出拳和 S100 BPU 推理已分阶段实测。三机完整任务及 G1 与 Vbot 的实际对话仍待联调。 |
 
 **验收口径（评审可直接执行）**
 
 | 能力 | 命令 | 预期 |
 |---|---|---|
-| 完整协作 | `python3 run_demo.py` | 成功，约 11s |
+| 模拟协作 | `python3 run_demo.py` | 成功，约 11s |
 | 故障恢复 | `python3 run_demo.py --fault grasp` | 重试 1 次后成功 |
 | 安全收尾 | `python3 run_demo.py --fault grasp:9` | 任务失败 + 三方收尾 |
 | 真实感知 | `python3 tools/detect.py /app/res/assets/bus.jpg` | 5 个目标，bus 0.92 |
-| 端到端 | `python3 run_demo.py --image /app/res/assets/bus.jpg` | 成功，约 10.8s |
+| 真实 BPU 感知 + 模拟协作 | `python3 run_demo.py --image /app/res/assets/bus.jpg` | 成功，约 10.8s |
 | 单元测试 | `python3 -m unittest discover -s tests` | 8/8 OK |
 
 ## 1. 问题与价值
