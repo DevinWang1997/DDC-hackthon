@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+# usage: ssh_run.exp "<remote command>"
+set timeout 20
+set cmd [lindex $argv 0]
+spawn ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 root@192.168.128.10 $cmd
+expect {
+    -re "(P|p)assword:" { send "root\r" }
+    timeout { exit 2 }
+}
+expect eof
+catch wait result
+exit [lindex $result 3]

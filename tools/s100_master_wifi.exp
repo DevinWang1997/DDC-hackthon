@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+# Open a multiplexed (ControlMaster) SSH session to the S100 over Wi-Fi so later
+# ssh/scp calls can reuse the socket without a password.
+# usage: s100_master_wifi.exp
+# Wi-Fi IP is DHCP-assigned by the router and may change; edit the address below.
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 \
+    -o ControlMaster=yes -o ControlPath=/tmp/s100wifi.sock -o ControlPersist=3600 -fN root@10.20.40.49
+expect {
+    -re "(P|p)assword:" { send "root\r" }
+    timeout { exit 2 }
+}
+expect eof
+catch wait result
+exit [lindex $result 3]

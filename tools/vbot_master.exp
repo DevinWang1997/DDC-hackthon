@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+# Open a multiplexed (ControlMaster) SSH session to the VBOT dog so later ssh/scp
+# calls can reuse /tmp/vbot.sock without a password.
+# usage: vbot_master.exp [ip]      (default: 10.20.40.42)
+set timeout 20
+set ip [lindex $argv 0]
+if {$ip eq ""} { set ip 10.20.40.42 }
+spawn ssh -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 \
+    -o ControlMaster=yes -o ControlPath=/tmp/vbot.sock -o ControlPersist=3600 -fN vbot@$ip
+expect {
+    -re "(P|p)assword:" { send "vbot\r" }
+    timeout { exit 2 }
+}
+expect eof
+catch wait result
+exit [lindex $result 3]

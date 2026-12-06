@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+# Open a multiplexed (ControlMaster) SSH session to the S100 so later ssh/scp
+# calls can reuse /tmp/s100.sock without a password.
+# usage: s100_master.exp
+set timeout 20
+spawn ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 \
+    -o ControlMaster=yes -o ControlPath=/tmp/s100.sock -o ControlPersist=3600 -fN root@192.168.128.10
+expect {
+    -re "(P|p)assword:" { send "root\r" }
+    timeout { exit 2 }
+}
+expect eof
+catch wait result
+exit [lindex $result 3]
