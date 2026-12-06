@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarmx-demo"
+version = "0.1.0"
+description = "G1 + vbot + 机械手三方协作编排 demo（RDK S100）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8; platform_machine == 'aarch64' or platform_machine == 'x86_64'",
+]
+
+[project.optional-dependencies]
+# 板端 BPU 推理由系统包 hbm_runtime 提供，不在 pip 依赖里
+bpu = []
+
+[project.scripts]
+swarmx-demo = "run_demo:main"
+
+[tool.setuptools]
+packages = ["swarmx", "swarmx.agents"]

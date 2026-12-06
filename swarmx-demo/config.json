@@ -1,0 +1,36 @@
+{
+  "mode": "mock",
+  "planner": "rule",
+  "handover_point": "dock_b",
+  "orchestrator": {
+    "max_workers": 8,
+    "retry_backoff": 0.3
+  },
+  "g1": {
+    "iface": "eth0",
+    "dds_domain": 0
+  },
+  "vbot": {
+    "transport": "dds",
+    "sdk_root": ""
+  },
+  "hand": {
+    "port": "/dev/ttyUSB0",
+    "baudrate": 115200
+  },
+  "perception": {
+    "model": "/opt/hobot/model/s100/basic/yolo11n_detect_nashe_640x640_nv12.hbm",
+    "classes": "/root/rdk_model_zoo/datasets/coco/coco_classes.names",
+    "image_path": "",
+    "conf_thres": 0.35,
+    "nms_iou": 0.45
+  },
+  "llm": {
+    "base_url": "",
+    "base_url_env": "SWARMX_LLM_BASE_URL",
+    "model": "",
+    "api_key_env": "SWARMX_LLM_API_KEY",
+    "temperature": 0.1,
+    "system": "你是一个机器人任务编排助手，只输出 JSON。"
+  }
+}
