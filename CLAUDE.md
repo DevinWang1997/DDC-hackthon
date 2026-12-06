@@ -1,6 +1,6 @@
 # DDC Hackathon — S100 + DexRobot 灵巧手 + VBOT 机器狗 环境备忘
 
-> 调查时间：2026-12-06。本文件是 Claude Code 的项目上下文，记录了 Mac ↔ RDK S100 ↔ DexRobot 灵巧手的完整链路、凭据、SDK 位置、协议要点和控制注意事项，以及 Mac ↔ VBOT 机器狗的连接方式和行走脚本。README.md 内容相同，供人阅读。
+> 调查时间：2026-12-06。本文件是 Claude Code 的项目上下文，记录了 Mac ↔ RDK S100 ↔ DexRobot 灵巧手的完整链路、凭据、SDK 位置、协议要点和控制注意事项，以及 Mac ↔ VBOT 机器狗的连接方式和行走脚本。README.md 是面向评委的项目介绍和复现说明（应用场景、方案架构、成员贡献、测试结果、复现方法），内容与本文件不同。
 
 ## 1. 硬件拓扑
 
@@ -186,7 +186,7 @@ Mac (darwin)
 ## 6. Mac 本机环境备注
 
 - 当前 shell 的 `python3` = `/Users/qimingwang/Documents/Moon-Hackthon/.venv`（Python 3.11.15，uv 管理），已装 `pyserial 3.5`；系统 `/usr/bin/python3`（Xcode）也有 pyserial
-- 本项目目录 `~/Documents/DDC-hackthon/`：`robo_hand/`（两个程序：`dexhand_gesture.py` 手势控制、`dexhand_grasp.py` 抓取）、`robo_dog/`（`g1_walk.py` 宇树 G1 行走、`vbot_walk.py` 机器狗行走、`dexhand_mcp.py` 狗和灵巧手的桥接服务、`dexhand_hi.py` 灵巧手打招呼程序、`s100/`（S100 上生成回答和决定出拳的程序：`bpu_brain.py` 用 BPU 上的 Qwen3-0.6B，`internvl_brain.cpp` 及其编译脚本用 CPU 上的 InternVL3.5-1B，现在没有使用）、`start_dexhand_mcp.sh` 桥接服务的启动脚本、`init.sh` 狗的开机入口、`device-AGENTS.md` 给狗的长期指令）、`sdk/`（SDK 源码副本）、`ref/c_test_programs/`（C 测试程序源码副本）、`tools/`（S100 和机器狗的 expect 脚本、抓取逻辑的模拟测试 `simulate_grasp.py`、行走方向修正的模拟测试 `simulate_walk.py`）
+- 本项目目录 `~/Documents/DDC-hackthon/`：`robo_hand/`（两个程序：`dexhand_gesture.py` 手势控制、`dexhand_grasp.py` 抓取）、`robo_dog/`（`g1_walk.py` 宇树 G1 行走、`vbot_walk.py` 机器狗行走、`dexhand_mcp.py` 狗和灵巧手的桥接服务、`dexhand_hi.py` 灵巧手打招呼程序、`s100/`（S100 上生成回答和决定出拳的程序：`bpu_brain.py` 用 BPU 上的 Qwen3-0.6B，`internvl_brain.cpp` 及其编译脚本用 CPU 上的 InternVL3.5-1B，现在没有使用）、`start_dexhand_mcp.sh` 桥接服务的启动脚本、`init.sh` 狗的开机入口、`device-AGENTS.md` 给狗的长期指令）、`sdk/`（SDK 源码副本）、`ref/c_test_programs/`（C 测试程序源码副本）、`tools/`（S100 和机器狗的 expect 脚本、抓取逻辑的模拟测试 `simulate_grasp.py`、行走方向修正的模拟测试 `simulate_walk.py`）、`robot_g1/`（G1 的动作和互动程序：`g1_actions.py`、`g1_interact.py`、公共部分 `g1_common.py`、不接硬件的测试 `test_with_fake.py` 和说明 `readme.md`）、`hand_files/`（灵巧手指标的问答记录、指尖触觉测试的数据和说明）
 
 ## 7. 板上无关旧项目（别误动）
 
@@ -198,7 +198,7 @@ Mac (darwin)
 1. 演示前先跑 `python3 dexhand_gesture.py rps` 确认手感；如需调整手势角度，改脚本里的 `FIST` / `THUMB` / `GESTURES`
 2. 若要做"人机对战"：S100 上已有 `hand_landmarks_mediapipe`，可用摄像头识别人的手势，再用 `dexhand_gesture.py` 里的 `Hand.move()` / `targets_for()` 让灵巧手出对应的输赢手势
 3. 备份 `/tmp/ddc-dexhand.U5yT4G/` 到 `/home/sunrise/`（防重启丢失）
-4. 需要比"夹紧"更大的握力时：在默认设置下做不到（见 5.2 第 15 条）。可行但未经尝试、有硬件风险的途径是临时调长板卡的堵转保护时间（`set_stall_time`，不保存到 flash，断电或改回即恢复）或提高指令中的电流上限（默认 20，协议上限 599）
+4. 需要比"夹紧"更大的握力时：在默认设置下做不到（见 5.2 第 15 条）。可行但未经尝试、有硬件风险的途径是临时调长板卡的堵转保护时间（`set_stall_time`，不保存到 flash，断电或改回即恢复）或提高指令中的电流上限（默认 20；SDK 允许输入到 599，但指令里每个电流只占 1 个字节，实际最多设到 255，再大会被发成错误的值）
 5. 可选：配置 SSH 免密、安装 adb、给板子校时
 
 ## 9. VBOT 机器狗（VitaDynamics 大头，DEV 极客版）
