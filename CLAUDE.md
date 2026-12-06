@@ -186,7 +186,7 @@ Mac (darwin)
 ## 6. Mac 本机环境备注
 
 - 当前 shell 的 `python3` = `/Users/qimingwang/Documents/Moon-Hackthon/.venv`（Python 3.11.15，uv 管理），已装 `pyserial 3.5`；系统 `/usr/bin/python3`（Xcode）也有 pyserial
-- 本项目目录 `~/Documents/DDC-hackthon/`：`robo_hand/`（两个程序：`dexhand_gesture.py` 手势控制、`dexhand_grasp.py` 抓取）、`robo_dog/`（`g1_walk.py` 宇树 G1 行走、`vbot_walk.py` 机器狗行走、`dexhand_mcp.py` 狗和灵巧手的桥接服务、`dexhand_hi.py` 灵巧手打招呼程序、`s100/`（S100 上生成回答和决定出拳的程序：`bpu_brain.py` 用 BPU 上的 Qwen3-0.6B，`internvl_brain.cpp` 及其编译脚本用 CPU 上的 InternVL3.5-1B，现在没有使用）、`start_dexhand_mcp.sh` 桥接服务的启动脚本、`init.sh` 狗的开机入口、`device-AGENTS.md` 给狗的长期指令）、`sdk/`（SDK 源码副本）、`ref/c_test_programs/`（C 测试程序源码副本）、`tools/`（S100 和机器狗的 expect 脚本、抓取逻辑的模拟测试 `simulate_grasp.py`、行走方向修正的模拟测试 `simulate_walk.py`）、`robot_g1/`（G1 的动作和互动程序：`g1_actions.py`、`g1_interact.py`、公共部分 `g1_common.py`、不接硬件的测试 `test_with_fake.py` 和说明 `readme.md`）、`hand_files/`（灵巧手指标的问答记录、指尖触觉测试的数据和说明）
+- 本项目目录 `~/Documents/DDC-hackthon/`：`robo_hand/`（两个程序：`dexhand_gesture.py` 手势控制、`dexhand_grasp.py` 抓取）、`robo_dog/`（`g1_walk.py` 宇树 G1 行走、`vbot_walk.py` 机器狗行走、`dexhand_mcp.py` 狗和灵巧手的桥接服务、`dexhand_hi.py` 灵巧手打招呼程序、`s100/`（S100 上生成回答和决定出拳的程序：`bpu_brain.py` 用 BPU 上的 Qwen3-0.6B，`internvl_brain.cpp` 及其编译脚本用 CPU 上的 InternVL3.5-1B，现在没有使用）、`start_dexhand_mcp.sh` 桥接服务的启动脚本、`init.sh` 狗的开机入口、`device-AGENTS.md` 给狗的长期指令）、`sdk/`（SDK 源码副本）、`ref/c_test_programs/`（C 测试程序源码副本）、`tools/`（S100 和机器狗的 expect 脚本、抓取逻辑的模拟测试 `simulate_grasp.py`、行走方向修正的模拟测试 `simulate_walk.py`）、`robot_g1/`（G1 的动作和互动程序：`g1_actions.py`、`g1_interact.py`、公共部分 `g1_common.py`、不接硬件的测试 `test_with_fake.py` 和说明 `readme.md`）、`hand_files/`（灵巧手指标的问答记录、指尖触觉测试的数据和说明）、`swarmx-demo/`（多机器人协作编排层，是独立的子项目，有自己的 `README.md`）
 
 ## 7. 板上无关旧项目（别误动）
 
